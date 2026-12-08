@@ -1,0 +1,26 @@
+DISCOVERING SECRETS 2.0.4 - CACHE RESET FIX (Sleuth Kit)
+
+APLICACAO
+1. Feche o Discovering Secrets. Exporte antes os resultados que deseja preservar.
+2. Faca uma copia de seguranca de src\main.c e portable-2.0.4\DiscoveringSecrets.exe.
+3. Extraia este ZIP na pasta de codigo-fonte 2.0.4 que contem BUILD.BAT e SETUP_AND_BUILD.BAT. Autorize substituir src\main.c. Nao extraia dentro de portable-2.0.4. Nao aplique ao prototipo PhotoRec.
+4. Execute SETUP_AND_BUILD.BAT, mantendo .deps e models. BUILD.BAT sozinho requer as variaveis de dependencias configuradas pelo setup.
+5. Abra portable-2.0.4\DiscoveringSecrets.exe como administrador.
+
+Se o build ja estiver configurado e cmake estiver no PATH, pode recompilar apenas o aplicativo (CMD na raiz do projeto):
+  cmake --build build-discovering-secrets-2.0.4 --config Release --target DiscoveringSecrets
+Somente se o comando terminar com sucesso:
+  copy /y build-discovering-secrets-2.0.4\Release\DiscoveringSecrets.exe portable-2.0.4\DiscoveringSecrets.exe
+
+ESCOPO
+Somente src/main.c foi alterado. Versao permanece 2.0.4.
+Antes de iniciar novo scan: suspende pedidos de previas, cancela e aguarda as tarefas antigas (ate 5 segundos no total), libera os recursos das tarefas finalizadas, descarta notificacoes antigas sem dados, e usa free_results() ja existente para liberar o catalogo e os caches da sessao. Limpa tambem as chaves e marcas de acerto do cache da grade. Nao exclui arquivos recuperados exportados, relatorios ou hashes. A limpeza normal dos originais temporarios retidos continua como antes; exporte os itens desejados antes de nova busca.
+Se as tarefas antigas nao terminarem no prazo, nao inicia nova varredura. O status pede para pressionar SCAN novamente. Nao encerra threads a forca.
+Nenhuma alteracao ao motor Sleuth Kit, aos algoritmos de recuperacao, a IA, ao FFmpeg, ao layout ou aos scripts existentes.
+
+VALIDACAO
+17/17 testes portaveis CTest aprovados no Linux. O trecho Win32 alterado nao foi compilado nem executado nesse ambiente. Nao ha prova de que o cache causava a contaminacao original.
+Teste recomendado: duas buscas consecutivas em origens com imagens distintas, sem fechar o programa, verificando que a segunda grade nao apresenta pixels da primeira. Compare tambem o CSV e o THUMBNAIL_SOURCE_AUDIT.csv de cada sessao.
+
+SHA-256 src/main.c original: 90822b10252f54afae31719d546db19f2be72ae814a703836a73a3631cf72a17
+SHA-256 src/main.c corrigido: 95711d5983cef098743318088f1071137872e88dea9f1ade31a3e25ebbf8022b

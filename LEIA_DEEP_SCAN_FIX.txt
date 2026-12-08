@@ -1,0 +1,4 @@
+Discovering Secrets 0.9.1 — Deep Scan Fix
+Extraia sobre o fonte 0.9.1 e execute SETUP_AND_BUILD.BAT. Preserve .deps e models. Abra portable-0.9.1\DiscoveringSecrets.exe.
+Sem novas dependencias. A barra e estimada por etapas; durante os metadados, acompanhe Entries visited e TSK reads. Nao equivale a bytes unicos.
+Testes portaveis C17: 8/8 aprovados. Windows e dispositivo fisico nao testados.

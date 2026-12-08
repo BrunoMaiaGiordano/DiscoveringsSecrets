@@ -1,0 +1,37 @@
+DISCOVERING SECRETS 2.0.6 — DIGITAL ARTIFACTS (EXPERIMENTAL)
+
+Extract in a separate directory. Run SETUP_AND_BUILD.BAT on Windows x64.
+Open portable-2.0.6/DiscoveringSecrets.exe after successful build.
+Keep 2.0.4 and 2.0.5 unchanged for comparison.
+
+This release extends the existing 2.0.5 metadata-only document route to
+nine named candidate categories: Documents, Torrents / P2P, Browser
+Artifacts, Email / Messaging, Databases, System Artifacts, Disk / Encrypted
+Containers, Logs / Config / Scripts and Partial Downloads. The same categories
+are used in the result filter, CSV media type and export directory. Existing
+PDFs remain in their own review filter and Documents export directory.
+Name/extension rules are centralized in src/artifact_filter.h. Names such as
+History, SYSTEM and settings.dat are heuristics, not evidence of file type.
+Original names and paths are retained in the export manifest; exported names
+are sanitized and numbered as before. Browser databases and their journal
+sidecars are separate files; no reconstruction or merge is attempted.
+
+No new raw signatures, TSK library updates, internal artifact parsers, content
+renderers, new dependencies or automatic execution of recovered files. The
+existing generic document icon is reused and labeled File. Actual media
+recognized by the previous signature path may appear as a separate media
+result alongside a named artifact candidate. For folder scans, enable Retain
+originals for export; volume scans can use existing deferred locator export.
+Nonempty named regular files only. MTP and UDF-specific routes are unchanged.
+$MFT/$LogFile/$UsnJrnl are name candidates only: special NTFS attributes/ADS,
+including $UsnJrnl:$J, are not implemented by this release. Encrypted files
+are not decrypted. No guaranteed recovery of overwritten/TRIMmed data.
+The underlying physical scan, AI model, image/video decoders and cache-reset
+routine are unchanged. More candidates can increase processing/storage time.
+Use only authorized media. Do not execute recovered scripts or open active
+content on the forensic workstation. Work from a read-only source, export to
+another physical disk and compare hashes against known test files.
+
+Validation: 17 portable CTest tests passed on Linux, including additional
+name/extension, grouping/filter and export path assertions. Windows UI, TSK
+integration, physical recovery, cache and AI regression tests remain required.

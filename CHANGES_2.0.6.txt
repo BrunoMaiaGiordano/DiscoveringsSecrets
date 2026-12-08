@@ -1,0 +1,27 @@
+Base: DiscoveringSecrets_2.0.5_DocumentRecovery_EXPERIMENTAL_FULL_GPL.zip
+
+Modified files:
+BUILD.BAT
+CMakeLists.txt
+README.md
+SETUP_AND_BUILD.BAT
+src/deep.c
+src/evidence.c
+src/export_path.c
+src/main.c
+src/metadata_filter.h
+src/preview.c
+src/scan.c
+src/stp.h
+tests/test_export_path.c
+tests/test_metadata_filter.c
+tests/test_review.c
+tools/ABRIR_DISCOVERING_SECRETS.bat
+tools/setup_build.ps1
+
+Added files:
+LEIA_2.0.6.txt
+src/artifact_filter.h
+CHANGES_2.0.6.txt
+
+Removed files: none.

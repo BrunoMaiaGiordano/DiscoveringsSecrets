@@ -1,0 +1,7 @@
+Discovering Secrets 0.9.6 - Format Dialog Fix (FULL)
+
+Extraia sobre a pasta de codigo-fonte existente. Preserve .deps e models. Execute SETUP_AND_BUILD.BAT como administrador. Abra portable-0.9.6\DiscoveringSecrets.exe diretamente.
+
+Disk Manager: selecione apenas uma midia USB descartavel e uma origem fisica distinta. A janela oferece Quick Format, Full Format e Zero Fill; exige selecao e confirmacao digitada antes de excluir particoes. Cancelar nao modifica o disco. A formatacao usa a nova particao, sem precisar de volume reconhecido anteriormente. O console continua exibindo progresso e erros. Zero Fill nao certifica sanitizacao de firmware.
+
+Testes: 11/11 do nucleo C em Linux. Windows Forms, PowerShell Storage e operacoes fisicas nao executados neste ambiente. Teste em midia descartavel.

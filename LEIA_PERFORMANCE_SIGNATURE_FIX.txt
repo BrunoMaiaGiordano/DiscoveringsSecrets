@@ -1,0 +1,6 @@
+Performance / preview / signature progress fix (0.9.6)
+- Disk signatures reports cursor with 0.001% resolution, scanned MiB, physical read volume, bounded candidate count and bad sectors. Source read volume may exceed cursor due to rereads and validation. 100% only on successful completion. A blocked driver call still cannot be reported as progress.
+- Signature matching uses first-byte dispatch and skips proven all-zero start positions; matching and validation rules are unchanged. Progress callback before candidate validation.
+- Stable result identity avoids closing detached previews on unrelated result updates. Recovery-only video reuses decoded preview; positioned cache I/O reduces shared seek contention.
+- Full source; preserves FormatDialogFix. No new dependencies. Extract over existing sources, retain .deps and models, run SETUP_AND_BUILD.BAT, open portable-0.9.6\DiscoveringSecrets.exe.
+- Linux portable C17 tests 11/11 passed, including monotonic cursor / pre-candidate callback test. Synthetic 256 MiB all-zero RAW, release rawprobe, one run per build: previous 1.44 s, new 0.21 s. Not a physical-disk or AI benchmark. Windows compilation, preview, playback, GPU and disk I/O not validated. Use lab media only.

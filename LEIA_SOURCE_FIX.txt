@@ -1,0 +1,15 @@
+Discovering Secrets 0.9.1 — Source + Deep Scan Fix
+
+Feche o programa. Extraia na pasta de fontes 0.9.1 e substitua os arquivos.
+Preserve .deps e models. Execute SETUP_AND_BUILD.BAT.
+Abra portable-0.9.1\DiscoveringSecrets.exe somente após compilação bem-sucedida.
+
+Teste manual Windows (pendente):
+1. Selecione um disco físico autorizado. Alterne entre Deep, Ultra Deep e Disk signatures. O caminho deve permanecer.
+2. Abra Physical, Mobile ou Browse e cancele. O caminho, tipo e modo anteriores devem permanecer.
+3. Altere destino, Threshold, modo IA e filtros. A origem deve permanecer.
+4. Escolha Simple Scan com disco físico selecionado. SCAN deve recusar o modo sem apagar a origem.
+5. Escolha outra origem explicitamente; só então os dados da origem anterior são substituídos.
+6. Repita com pasta, RAW e MTP/PTP.
+
+9/9 testes C17 em Linux aprovados, incluindo matriz de compatibilidade origem/modo. Interface Win32 e seleção de dispositivos não executadas neste ambiente.

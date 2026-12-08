@@ -1,0 +1,42 @@
+2.0.5: Linux native CMake/CTest Release, portable targets only. Windows-specific sources, TSK integration, Win32 GUI and AI not compiled or exercised.
+
+Internal ctest changing into directory: /tmp/ds205_build
+Test project /tmp/ds205_build
+      Start  1: stp_core
+ 1/17 Test  #1: stp_core .........................   Passed    0.00 sec
+      Start  2: stp_carve
+ 2/17 Test  #2: stp_carve ........................   Passed    0.02 sec
+      Start  3: stp_read_plan
+ 3/17 Test  #3: stp_read_plan ....................   Passed    0.00 sec
+      Start  4: stp_preview_layout
+ 4/17 Test  #4: stp_preview_layout ...............   Passed    0.00 sec
+      Start  5: stp_thumb_cache
+ 5/17 Test  #5: stp_thumb_cache ..................   Passed    0.05 sec
+      Start  6: stp_review_filter
+ 6/17 Test  #6: stp_review_filter ................   Passed    0.00 sec
+      Start  7: stp_progress
+ 7/17 Test  #7: stp_progress .....................   Passed    0.00 sec
+      Start  8: stp_export_paths
+ 8/17 Test  #8: stp_export_paths .................   Passed    0.00 sec
+      Start  9: stp_source_mode
+ 9/17 Test  #9: stp_source_mode ..................   Passed    0.00 sec
+      Start 10: stp_image_formats
+10/17 Test #10: stp_image_formats ................   Passed    0.00 sec
+      Start 11: stp_fs_probe
+11/17 Test #11: stp_fs_probe .....................   Passed    0.00 sec
+      Start 12: stp_metadata_filter
+12/17 Test #12: stp_metadata_filter ..............   Passed    0.00 sec
+      Start 13: stp_corruption
+13/17 Test #13: stp_corruption ...................   Passed    0.00 sec
+      Start 14: stp_quick_scan
+14/17 Test #14: stp_quick_scan ...................   Passed    0.00 sec
+      Start 15: stp_discovery_policy
+15/17 Test #15: stp_discovery_policy .............   Passed    0.00 sec
+      Start 16: stp_folder_scope
+16/17 Test #16: stp_folder_scope .................   Passed    0.00 sec
+      Start 17: stp_preview_identity
+17/17 Test #17: stp_preview_identity .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 17
+
+Total Test time (real) =   0.12 sec

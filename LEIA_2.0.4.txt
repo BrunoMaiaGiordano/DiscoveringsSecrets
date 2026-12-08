@@ -1,0 +1,52 @@
+Discovering Secrets 2.0.4 — Volume Block Recovery (experimental)
+
+ESCOPO: corrigir acesso a blocos a partir da raiz de uma unidade e acrescentar
+uma passagem por registros NTFS deletados. Nao modifica os menus, IA, decodificacao
+FFmpeg, formatos de exportacao, buffers ou limites de cache.
+
+O CSV de F:\ da 2.0.3 registrava folder_source_selected, ou seja, a busca
+convencional de pastas. Agora Quick continua usando pastas. Deep Scan e Deep Scan
++ Archives selecionados com uma raiz F:\ abrem o volume por GUID em GENERIC_READ,
+sem fallback para pastas. O volume deve ter uma unica extensao fisica verificavel.
+Subpastas, unidades de rede ou volumes cuja geometria nao possa ser confirmada
+sao recusados no Deep Scan. O modo Physical continua examinando o disco inteiro.
+Os offsets de candidatos em volumes sao relativos ao inicio da particao, e o
+CSV identifica o disco, o offset fisico e o comprimento da particao. O destino
+precisa estar em outro disco fisico. A leitura continua limitada ao comprimento
+verificado mesmo quando FSCTL_ALLOW_EXTENDED_DASD_IO permite os setores finais.
+
+A passagem NTFS adicional usa tsk_fs_meta_walk com UNALLOC|USED, aproveitando
+os nomes armazenados em meta->name2, mesmo sem entrada visivel na arvore. Nomes
+preservados pela busca original continuam sendo usados. Um bitmap evita publicar
+novamente o mesmo inode pela segunda passagem (se nao for possivel alocar o
+bitmap limitado, duplicatas sao possiveis). Nao reconstroi toda a arvore apagada.
+O scanner de assinaturas existente continua examinando regioes nao alocadas.
+
+INSTALACAO: descompacte sobre os fontes da 2.0.3, mantendo .deps e models.
+Execute SETUP_AND_BUILD.BAT. Abra portable-2.0.4\DiscoveringSecrets.exe como
+administrador. Nao formate nem escreva novos arquivos na particao de teste.
+
+TESTE CONTROLADO: Browse > Folder > raiz F:\, Deep Scan, Recovery only (no AI),
+Retain originals for export desmarcado, destino em outro disco fisico. Pode
+manter as miniaturas habilitadas. Confira a confirmacao de acesso direto ao
+volume. O CSV em Reports deve registrar:
+- block_volume_disk_..._offset_..._length_..._sector_...
+- deleted_mft_walk_finished_..._records_..._new_candidates_... (para NTFS)
+- unallocated_block_walk_finished_..._completed_raw_bytes_...
+- ou erros/incomplete explicitamente, se a leitura falhar.
+O numero new_candidates conta candidatos adicionais encaminhados ao processamento,
+nao recuperacoes integras. Registros da arvore encontrados antes nao entram nele.
+completed_raw_bytes conta somente intervalos nao alocados concluidos, nao todo o
+volume. Verifique as imagens recuperadas comparando seus conteudos com os originais.
+
+VALIDACAO: CMake e 17 testes portaveis em Linux passaram. O teste source_mode
+agora verifica roteamento Deep/Archives de raiz de unidade para acesso a blocos,
+e rejeicao de caminhos que nao sejam raiz. A integracao Win32/TSK, leitura real
+NTFS deletada, miniaturas e exportacao ainda NAO foram testadas no Windows.
+Nao foi integrado PhotoRec. Se esta correcao falhar no teste de 4 GB, considere
+PhotoRec como motor complementar de carving, mantendo TSK para nomes/metadados.
+
+Referencias:
+https://learn.microsoft.com/windows/win32/api/winioctl/ni-winioctl-ioctl_disk_get_length_info
+https://www.sleuthkit.org/sleuthkit/docs/api-docs/4.12.1/group__fslib.html
+https://www.cgsecurity.org/testdisk_doc/photorec.html
