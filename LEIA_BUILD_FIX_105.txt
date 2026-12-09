@@ -1,7 +1,0 @@
-Discovering Secrets 1.0.5 - BuildFix
-Includes the Windows COM header (objbase.h) explicitly in src/lazy_preview.c.
-Corrects outdated version references in the setup and launch scripts.
-No changes to scanning or preview policies.
-Extract over the 1.0.5 source folder, retaining .deps and models. Run SETUP_AND_BUILD.BAT.
-If compilation still fails, send SETUP_BUILD.log, especially the first compiler or linker error.
-MSVC compilation and Windows GUI not verified here.
