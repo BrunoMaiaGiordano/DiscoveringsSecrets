@@ -1,0 +1,7 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+#ifndef STP_VERSION_H
+#define STP_VERSION_H
+#define STP_VERSION L"@PROJECT_VERSION@"
+#define STP_DISPLAY_NAME L"Discovering Secrets"
+#define STP_DISPLAY_TITLE STP_DISPLAY_NAME L" " STP_VERSION
+#endif
